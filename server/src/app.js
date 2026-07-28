@@ -7,6 +7,9 @@ const adminRoutes = require("./routes/adminRoutes");
 const registrationRoutes = require("./routes/registrationRoutes");
 const studentRoutes = require("./routes/studentRoutes");
 const courseRoutes = require("./routes/courseRoutes");
+const moduleRoutes = require("./routes/moduleRoutes");
+const studentProgressRoutes = require("./routes/studentProgressRoutes");
+const passwordResetRequestRoutes = require("./routes/passwordResetRequestRoutes");
 
 const app = express();
 
@@ -34,6 +37,9 @@ app.use("/api", adminRoutes);
 app.use("/api", registrationRoutes);
 app.use("/api", studentRoutes);
 app.use("/api", courseRoutes);
+app.use("/api", moduleRoutes);
+app.use("/api/student-progress", studentProgressRoutes);
+app.use("/api/password-reset", passwordResetRequestRoutes);
 
 // ========================================
 // Root Route

@@ -2,36 +2,54 @@ const express = require("express");
 const router = express.Router();
 
 const {
+  createStudent,
+  getStudents,
+  getStudentById,
+  updateStudent,
+  deleteStudent,
   loginStudent,
   getStudentProfile,
+  updateStudentProfile,
   getMyCourses,
+  getActiveStudentCount,
 } = require("../controllers/studentController");
 
-const {
-  protectStudent,
-} = require("../middleware/studentAuthMiddleware");
+// ========================================
+// Admin Student Management
+// ========================================
+
+// Create Student
+router.post("/students", createStudent);
+
+// Get All Students
+router.get("/students", getStudents);
+
+// Get Active Student Count
+router.get("/students/active/count", getActiveStudentCount);
+
+// Get Student By ID
+router.get("/students/:id", getStudentById);
+
+// Update Student
+router.put("/students/:id", updateStudent);
+
+// Delete Student
+router.delete("/students/:id", deleteStudent);
 
 // ========================================
-// Student Login
+// Student Portal
 // ========================================
+
+// Login
 router.post("/student/login", loginStudent);
 
-// ========================================
-// Student Profile (Protected)
-// ========================================
-router.get(
-  "/student/profile",
-  protectStudent,
-  getStudentProfile
-);
+// Profile
+router.get("/student/profile/:id", getStudentProfile);
 
-// ========================================
-// Get My Courses (Protected)
-// ========================================
-router.get(
-  "/student/my-courses",
-  protectStudent,
-  getMyCourses
-);
+// Update Profile
+router.put("/student/profile/:id", updateStudentProfile);
+
+// My Courses
+router.get("/student/my-courses/:id", getMyCourses);
 
 module.exports = router;

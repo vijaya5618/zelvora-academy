@@ -1,47 +1,82 @@
 const mongoose = require("mongoose");
 
-const courseSchema = new mongoose.Schema(
+const resourceSchema = new mongoose.Schema(
   {
-    courseName: {
+    title: {
       type: String,
       required: true,
       trim: true,
     },
 
-    courseCode: {
+    type: {
+      type: String,
+      enum: ["Video", "PDF", "Link", "Assignment", "Quiz"],
+      required: true,
+    },
+
+    url: {
       type: String,
       required: true,
-      unique: true,
-      uppercase: true,
       trim: true,
     },
 
     description: {
       type: String,
-      required: true,
+      default: "",
+      trim: true,
     },
+  },
+  {
+    timestamps: true,
+  }
+);
 
-    duration: {
+const subModuleSchema = new mongoose.Schema(
+  {
+    subModuleName: {
       type: String,
       required: true,
+      trim: true,
     },
 
-    price: {
-      type: Number,
-      required: true,
-      min: 0,
-    },
-
-    level: {
+    description: {
       type: String,
-      enum: ["Beginner", "Intermediate", "Advanced"],
-      default: "Beginner",
+      default: "",
+      trim: true,
     },
 
-    isActive: {
-      type: Boolean,
-      default: true,
+    resources: [resourceSchema],
+  },
+  {
+    timestamps: true,
+  }
+);
+
+const moduleSchema = new mongoose.Schema(
+  {
+    moduleName: {
+      type: String,
+      required: true,
+      trim: true,
     },
+
+    subModules: [subModuleSchema],
+  },
+  {
+    timestamps: true,
+  }
+);
+
+const courseSchema = new mongoose.Schema(
+  {
+    courseName: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+    },
+
+    modules: [moduleSchema],
   },
   {
     timestamps: true,

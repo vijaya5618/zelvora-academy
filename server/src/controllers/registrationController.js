@@ -1,5 +1,8 @@
 const Registration = require("../models/Registration");
 
+// ================================
+// Register Student
+// ================================
 const registerStudent = async (req, res) => {
   try {
     const {
@@ -40,7 +43,7 @@ const registerStudent = async (req, res) => {
       email,
       phone,
       qualification,
-      interestedCourse: courseInterested, // <-- Fixed here
+      interestedCourse: courseInterested,
     });
 
     res.status(201).json({
@@ -59,6 +62,69 @@ const registerStudent = async (req, res) => {
   }
 };
 
+// ================================
+// Get All Registrations
+// ================================
+const getRegistrations = async (req, res) => {
+  try {
+
+    const registrations = await Registration.find().sort({
+      createdAt: -1,
+    });
+
+    res.status(200).json({
+      success: true,
+      count: registrations.length,
+      registrations,
+    });
+
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      success: false,
+      message: "Server Error",
+    });
+  }
+};
+
+// ================================
+// Delete Registration
+// ================================
+const deleteRegistration = async (req, res) => {
+  try {
+    console.log("ID Received:", req.params.id);
+
+    const registration = await Registration.findById(req.params.id);
+
+    console.log("Found Registration:", registration);
+
+    if (!registration) {
+      return res.status(404).json({
+        success: false,
+        message: "Registration not found",
+      });
+    }
+
+    await Registration.findByIdAndDelete(req.params.id);
+
+    res.status(200).json({
+      success: true,
+      message: "Registration deleted successfully",
+    });
+
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      success: false,
+      message: "Server Error",
+    });
+  }
+};
+
 module.exports = {
   registerStudent,
+  getRegistrations,
+  deleteRegistration,
 };
