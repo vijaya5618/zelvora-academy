@@ -19,10 +19,26 @@ const app = express();
 
 app.use(
   cors({
-    origin: [
-      "http://localhost:3000",
-      "https://zelvora-academy.vercel.app",
-    ],
+    origin: function (origin, callback) {
+      // Allow requests without an Origin (e.g. Postman)
+      if (!origin) {
+        return callback(null, true);
+      }
+
+      const allowedOrigins = [
+        "http://localhost:3000",
+        "https://zelvora-academy.vercel.app",
+      ];
+
+      if (
+        allowedOrigins.includes(origin) ||
+        origin.endsWith(".vercel.app")
+      ) {
+        return callback(null, true);
+      }
+
+      return callback(new Error("Not allowed by CORS"));
+    },
     credentials: true,
   })
 );
