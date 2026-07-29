@@ -87,7 +87,7 @@ export default function CoursesPage() {
       setStudentId(student._id);
 
       const res = await fetch(
-        `http://localhost:5000/api/student/my-courses/${student._id}`
+        `https://zelvora-academy-1.onrender.com/api/student/my-courses/${student._id}`
       );
 
       const data = await res.json();
@@ -113,7 +113,7 @@ export default function CoursesPage() {
   ) => {
     try {
       const res = await fetch(
-        `http://localhost:5000/api/student-progress/${student}/${courseId}`
+        `https://zelvora-academy-1.onrender.com/api/student-progress/${student}/${courseId}`
       );
 
       const data = await res.json();
@@ -143,7 +143,7 @@ export default function CoursesPage() {
 
     try {
       const res = await fetch(
-        "http://localhost:5000/api/student-progress/complete",
+        "https://zelvora-academy-1.onrender.com/api/student-progress/complete",
         {
           method: "POST",
 

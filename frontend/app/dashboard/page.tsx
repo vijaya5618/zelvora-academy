@@ -58,7 +58,7 @@ export default function DashboardPage() {
       setStudent(studentData);
 
       const res = await fetch(
-        `http://localhost:5000/api/student-progress/${studentData._id}/${studentData.course._id}`
+        `https://zelvora-academy-1.onrender.com/api/student-progress/${studentData._id}/${studentData.course._id}`
       );
 
       const data = await res.json();

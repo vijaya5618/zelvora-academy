@@ -95,7 +95,7 @@ export default function StudentsPage() {
 
       const response =
         await axios.get(
-          "http://localhost:5000/api/students"
+          "https://zelvora-academy-1.onrender.com/api/students"
         );
 
       setStudents(response.data.students);
@@ -122,7 +122,7 @@ export default function StudentsPage() {
 
       const response =
         await axios.get(
-          "http://localhost:5000/api/courses"
+          "https://zelvora-academy-1.onrender.com/api/courses"
         );
 
       setCourses(response.data.courses);
@@ -239,7 +239,7 @@ export default function StudentsPage() {
       try {
 
         await axios.post(
-          "http://localhost:5000/api/students",
+          "https://zelvora-academy-1.onrender.com/api/students",
           formData
         );
 
@@ -327,7 +327,7 @@ export default function StudentsPage() {
       try {
 
         await axios.put(
-          `http://localhost:5000/api/students/${selectedStudent._id}`,
+          `https://zelvora-academy-1.onrender.com/api/students/${selectedStudent._id}`,
           formData
         );
 
@@ -358,7 +358,7 @@ export default function StudentsPage() {
       try {
 
         await axios.delete(
-          `http://localhost:5000/api/students/${selectedStudent._id}`
+          `https://zelvora-academy-1.onrender.com/api/students/${selectedStudent._id}`
         );
 
         fetchStudents();

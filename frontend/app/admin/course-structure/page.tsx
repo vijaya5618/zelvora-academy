@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Plus } from "lucide-react";
 
+import api from "@/lib/axios";
 import CourseCard from "./CourseCard";
 import CreateCourseModal from "./CreateCourseModal";
 import DeleteCourseModal from "./DeleteCourseModal";
@@ -27,11 +28,10 @@ export default function CourseStructurePage() {
 
   const fetchCourses = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/courses");
-      const data = await response.json();
+      const response = await api.get("/courses");
 
-      if (data.success) {
-        setCourses(data.courses);
+      if (response.data.success) {
+        setCourses(response.data.courses);
       }
     } catch (error) {
       console.error(error);
@@ -44,19 +44,11 @@ export default function CourseStructurePage() {
     if (!selectedProgram) return;
 
     try {
-      const response = await fetch("http://localhost:5000/api/courses", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          courseName: selectedProgram,
-        }),
+      const response = await api.post("/courses", {
+        courseName: selectedProgram,
       });
 
-      const data = await response.json();
-
-      if (data.success) {
+      if (response.data.success) {
         await fetchCourses();
 
         setSelectedProgram("");
@@ -64,11 +56,14 @@ export default function CourseStructurePage() {
 
         alert("Course created successfully.");
       } else {
-        alert(data.message);
+        alert(response.data.message);
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
-      alert("Something went wrong.");
+      alert(
+        error?.response?.data?.message ||
+          "Something went wrong while creating the course."
+      );
     }
   };
 
@@ -76,16 +71,9 @@ export default function CourseStructurePage() {
     if (!selectedCourse) return;
 
     try {
-      const response = await fetch(
-        `http://localhost:5000/api/courses/${selectedCourse._id}`,
-        {
-          method: "DELETE",
-        }
-      );
+      const response = await api.delete(`/courses/${selectedCourse._id}`);
 
-      const data = await response.json();
-
-      if (data.success) {
+      if (response.data.success) {
         await fetchCourses();
 
         setSelectedCourse(null);
@@ -93,15 +81,17 @@ export default function CourseStructurePage() {
 
         alert("Course deleted successfully.");
       } else {
-        alert(data.message);
+        alert(response.data.message);
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
-      alert("Unable to delete course.");
+      alert(
+        error?.response?.data?.message ||
+          "Unable to delete course."
+      );
     }
   };
 
-  // Navigate to Course Builder Page
   const handleEdit = (course: Course) => {
     router.push(`/admin/course-structure/${course._id}`);
   };

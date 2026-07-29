@@ -25,7 +25,7 @@ export default function ForgotPasswordPage() {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/password-reset/request",
+        "https://zelvora-academy-1.onrender.com/api/password-reset/request",
         {
           method: "POST",
           headers: {

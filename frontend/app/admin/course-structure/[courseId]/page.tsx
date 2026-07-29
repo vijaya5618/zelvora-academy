@@ -96,7 +96,7 @@ const updateResource = async (
 
   try {
     const response = await fetch(
-      `http://localhost:5000/api/courses/${courseId}/modules/${selectedModuleForResource._id}/submodules/${selectedSubModuleForResource._id}/resources/${selectedResource._id}`,
+      `https://zelvora-academy-1.onrender.com/api/courses/${courseId}/modules/${selectedModuleForResource._id}/submodules/${selectedSubModuleForResource._id}/resources/${selectedResource._id}`,
       {
         method: "PUT",
         headers: {
@@ -151,7 +151,7 @@ const [deleteAction, setDeleteAction] =
   const fetchCourse = async () => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/courses/${courseId}`
+        `https://zelvora-academy-1.onrender.com/api/courses/${courseId}`
       );
 
       const data = await response.json();
@@ -169,7 +169,7 @@ const [deleteAction, setDeleteAction] =
   const createModule = async (moduleName: string) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/courses/${courseId}/modules`,
+        `https://zelvora-academy-1.onrender.com/api/courses/${courseId}/modules`,
         {
           method: "POST",
           headers: {
@@ -203,7 +203,7 @@ const [deleteAction, setDeleteAction] =
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/courses/${courseId}/modules/${selectedModuleForSubModule._id}/submodules`,
+        `https://zelvora-academy-1.onrender.com/api/courses/${courseId}/modules/${selectedModuleForSubModule._id}/submodules`,
         {
           method: "POST",
           headers: {
@@ -259,7 +259,7 @@ const createResource = async (
 
   try {
     const response = await fetch(
-      `http://localhost:5000/api/courses/${courseId}/modules/${selectedModuleForResource._id}/submodules/${selectedSubModuleForResource._id}/resources`,
+      `https://zelvora-academy-1.onrender.com/api/courses/${courseId}/modules/${selectedModuleForResource._id}/submodules/${selectedSubModuleForResource._id}/resources`,
       {
         method: "POST",
         headers: {
@@ -297,7 +297,7 @@ const createResource = async (
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/courses/${courseId}/modules/${selectedModule._id}`,
+        `https://zelvora-academy-1.onrender.com/api/courses/${courseId}/modules/${selectedModule._id}`,
         {
           method: "PUT",
           headers: {
@@ -335,7 +335,7 @@ const createResource = async (
   setDeleteAction(() => async () => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/courses/${courseId}/modules/${module._id}/submodules/${subModule._id}/resources/${resource._id}`,
+        `https://zelvora-academy-1.onrender.com/api/courses/${courseId}/modules/${module._id}/submodules/${subModule._id}/resources/${resource._id}`,
         {
           method: "DELETE",
         }
@@ -369,7 +369,7 @@ const createResource = async (
     setDeleteAction(() => async () => {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/courses/${courseId}/modules/${module._id}`,
+          `https://zelvora-academy-1.onrender.com/api/courses/${courseId}/modules/${module._id}`,
           {
             method: "DELETE",
           }
@@ -407,7 +407,7 @@ const createResource = async (
     setDeleteAction(() => async () => {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/courses/${courseId}/modules/${module._id}/submodules/${subModule._id}`,
+          `https://zelvora-academy-1.onrender.com/api/courses/${courseId}/modules/${module._id}/submodules/${subModule._id}`,
           {
             method: "DELETE",
           }
