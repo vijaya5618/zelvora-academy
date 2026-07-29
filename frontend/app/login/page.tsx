@@ -4,9 +4,74 @@ import Image from "next/image";
 import Link from "next/link";
 import { Eye, EyeOff, Mail, Lock } from "lucide-react";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
+import api from "@/lib/axios";
 
 export default function LoginPage() {
+  const router = useRouter();
+
   const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    try {
+      // ==========================
+      // ADMIN LOGIN
+      // ==========================
+      if (email.toLowerCase().endsWith("@zelvora.com")) {
+        const response = await api.post("/admin/login", {
+          email,
+          password,
+        });
+
+        localStorage.setItem("token", response.data.token);
+
+        localStorage.setItem(
+          "admin",
+          JSON.stringify(response.data.admin)
+        );
+
+        toast.success(
+          response.data.message || "Admin Login Successful"
+        );
+
+        router.push("/admin");
+        return;
+      }
+
+      // ==========================
+      // STUDENT LOGIN
+      // ==========================
+      const response = await api.post("/student/login", {
+        email,
+        password,
+      });
+
+      console.log("Login Response:", response.data);
+      localStorage.setItem("token", response.data.token);
+
+      localStorage.setItem(
+        "student",
+        JSON.stringify(response.data.student)
+      );
+
+      toast.success(
+        response.data.message || "Student Login Successful"
+      );
+
+      router.push("/dashboard");
+    } catch (error: any) {
+      console.error("Login Error:", error);
+
+      toast.error(
+        error.response?.data?.message || "Invalid Email or Password"
+      );
+    }
+  };
 
   return (
     <main className="min-h-screen bg-slate-950 flex items-center justify-center px-6 py-12 relative overflow-hidden">
@@ -15,6 +80,7 @@ export default function LoginPage() {
       <div className="absolute -bottom-40 -right-32 h-96 w-96 rounded-full bg-cyan-500/20 blur-[120px]" />
 
       <div className="relative w-full max-w-md rounded-3xl border border-slate-800 bg-slate-900/70 backdrop-blur-xl p-8 shadow-2xl">
+
         {/* Logo */}
         <div className="flex flex-col items-center">
           <Image
@@ -36,7 +102,8 @@ export default function LoginPage() {
         </div>
 
         {/* Form */}
-        <form className="mt-8 space-y-5">
+        <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+
           {/* Email */}
           <div>
             <label className="mb-2 block text-sm font-medium text-slate-300">
@@ -49,7 +116,10 @@ export default function LoginPage() {
               <input
                 type="email"
                 placeholder="Enter your email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 className="w-full bg-transparent px-3 py-4 text-white outline-none placeholder:text-slate-500"
+                required
               />
             </div>
           </div>
@@ -66,7 +136,10 @@ export default function LoginPage() {
               <input
                 type={showPassword ? "text" : "password"}
                 placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 className="w-full bg-transparent px-3 py-4 text-white outline-none placeholder:text-slate-500"
+                required
               />
 
               <button
@@ -108,12 +181,14 @@ export default function LoginPage() {
           >
             Login
           </button>
+
         </form>
 
         {/* Footer */}
         <p className="mt-8 text-center text-sm text-slate-500">
           © 2026 Zelvora Academy. All rights reserved.
         </p>
+
       </div>
     </main>
   );

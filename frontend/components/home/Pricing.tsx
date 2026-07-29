@@ -4,8 +4,9 @@ const plans = [
   {
     name: "Basic",
     price: "₹1,499",
-    popular: false,
-    description: "Perfect for beginners starting their software engineering journey.",
+    popular: true,
+    description:
+      "Perfect for beginners starting their software engineering journey.",
     features: [
       "Software Engineer Trainee Programme",
       "Study Notes & Resources",
@@ -16,8 +17,9 @@ const plans = [
   {
     name: "Standard",
     price: "₹2,999",
-    popular: true,
-    description: "Our most popular plan for students preparing for placements.",
+    popular: false,
+    description:
+      "Our most popular plan for students preparing for placements.",
     features: [
       "Everything in Basic",
       "Recorded Video Classes",
@@ -29,7 +31,8 @@ const plans = [
     name: "Premium",
     price: "₹5,999",
     popular: false,
-    description: "Complete mentorship with placement-focused guidance.",
+    description:
+      "Complete mentorship with placement-focused guidance.",
     features: [
       "Everything in Standard",
       "1-to-1 Mentorship",
@@ -41,7 +44,7 @@ const plans = [
 
 export default function Pricing() {
   return (
-    <section className="bg-slate-950 py-24">
+    <section id="pricing" className="bg-slate-950 py-24">
       <div className="max-w-7xl mx-auto px-6">
 
         <SectionTitle

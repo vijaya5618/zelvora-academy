@@ -25,7 +25,7 @@ const steps = [
 
 export default function StudentJourney() {
   return (
-    <section className="bg-slate-950 py-24">
+    <section id="internship" className="bg-slate-950 py-24">
       <div className="max-w-7xl mx-auto px-6">
 
         <SectionTitle

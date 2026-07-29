@@ -19,8 +19,159 @@
   }
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+
+
+/* =========================================
+   Success Popup Animations
+========================================= */
+
+/* Fade In */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.35s ease forwards;
+}
+
+/* Scale In */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.35s ease forwards;
+}
+
+/* Checkmark Pop */
+@keyframes checkPop {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-check {
+  animation: checkPop 0.6s ease forwards;
+}
+
+/* Green Glow */
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 0 rgba(34, 197, 94, 0);
+  }
+
+  50% {
+    box-shadow:
+      0 0 25px rgba(34, 197, 94, 0.5),
+      0 0 50px rgba(34, 197, 94, 0.25);
+  }
+
+  100% {
+    box-shadow:
+      0 0 15px rgba(34, 197, 94, 0.35),
+      0 0 30px rgba(34, 197, 94, 0.15);
+  }
+}
+
+.animate-glow {
+  animation: glow 2s infinite;
+}
+
+/* Floating Effect */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: float 2.5s ease-in-out infinite;
+}
+
+/* Background Shine */
+@keyframes shine {
+  0% {
+    background-position: -200%;
+  }
+
+  100% {
+    background-position: 200%;
+  }
+}
+
+.animate-shine {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+  background-size: 200%;
+  animation: shine 2s linear infinite;
+}
+/* Premium Loading Animation */
+
+.loading-bar {
+  width: 35%;
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    #2563eb,
+    #3b82f6,
+    #60a5fa
+  );
+  animation: loadingBar 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+@keyframes loadingBar {
+  0% {
+    transform: translate3d(-140%, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(340%, 0, 0);
+  }
 }

@@ -41,7 +41,7 @@ const features = [
 
 export default function WhyZelvora() {
   return (
-    <section className="bg-slate-950 py-24">
+    <section id="about" className="bg-slate-950 py-24">
       <div className="max-w-7xl mx-auto px-6">
 
         <SectionTitle

@@ -29,7 +29,7 @@ const programs = [
 
 export default function Programs() {
   return (
-    <section className="bg-slate-950 py-24">
+    <section id="programmes" className="bg-slate-950 py-24">
       <div className="max-w-7xl mx-auto px-6">
 
         <SectionTitle

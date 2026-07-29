@@ -1,10 +1,57 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Mail } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, Mail, CheckCircle } from "lucide-react";
 
 export default function ForgotPasswordPage() {
+  const router = useRouter();
+
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [successPopup, setSuccessPopup] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!email.trim()) {
+      alert("Please enter your registered email.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const response = await fetch(
+        "http://localhost:5000/api/password-reset/request",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ email }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        alert(data.message || "Something went wrong.");
+        return;
+      }
+
+      setSuccessPopup(true);
+      setEmail("");
+    } catch (error) {
+      console.error(error);
+      alert("Server error. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <main className="min-h-screen bg-slate-950 flex items-center justify-center px-6 py-12 relative overflow-hidden">
       {/* Background Glow */}
@@ -28,11 +75,16 @@ export default function ForgotPasswordPage() {
           </h1>
 
           <p className="mt-2 text-center text-slate-400">
-            Enter your registered email address and we'll send you a verification code.
+            Enter your registered email address to raise a password reset
+            request.
+          </p>
+
+          <p className="mt-2 text-center text-sm text-slate-500">
+            Our support team will contact you within 24 hours.
           </p>
         </div>
 
-        <form className="mt-8 space-y-6">
+        <form onSubmit={handleSubmit} className="mt-8 space-y-6">
           <div>
             <label className="mb-2 block text-sm font-medium text-slate-300">
               Email Address
@@ -43,7 +95,9 @@ export default function ForgotPasswordPage() {
 
               <input
                 type="email"
-                placeholder="Enter your email"
+                placeholder="Enter your registered email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 className="w-full bg-transparent px-3 py-4 text-white outline-none placeholder:text-slate-500"
               />
             </div>
@@ -51,9 +105,12 @@ export default function ForgotPasswordPage() {
 
           <button
             type="submit"
-            className="w-full rounded-xl bg-blue-600 py-4 font-semibold text-white transition hover:bg-blue-500"
+            disabled={loading}
+            className="w-full rounded-xl bg-blue-600 py-4 font-semibold text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-70"
           >
-            Send OTP
+            {loading
+              ? "Submitting..."
+              : "Raise Password Reset Request"}
           </button>
         </form>
 
@@ -65,6 +122,38 @@ export default function ForgotPasswordPage() {
           Back to Login
         </Link>
       </div>
+
+      {/* Success Popup */}
+      {successPopup && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-6">
+          <div className="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700 p-8 text-center shadow-2xl">
+            <CheckCircle className="mx-auto h-16 w-16 text-green-500" />
+
+            <h2 className="mt-5 text-2xl font-bold text-white">
+              Request Submitted
+            </h2>
+
+            <p className="mt-4 text-slate-300">
+              Your password reset request has been received successfully.
+            </p>
+
+            <p className="mt-2 text-slate-400">
+              Our support team will contact you within 24 hours.
+            </p>
+
+            <p className="mt-2 text-slate-500 text-sm">
+              If your issue is urgent, please contact the administrator.
+            </p>
+
+            <button
+              onClick={() => router.push("/login")}
+              className="mt-8 w-full rounded-xl bg-blue-600 py-3 font-semibold text-white hover:bg-blue-500 transition"
+            >
+              Back to Login
+            </button>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

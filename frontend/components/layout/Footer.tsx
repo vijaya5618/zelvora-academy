@@ -1,7 +1,9 @@
 export default function Footer() {
   return (
-    <footer className="bg-slate-950 border-t border-slate-800">
-
+    <footer
+      id="contact"
+      className="bg-slate-950 border-t border-slate-800"
+    >
       <div className="max-w-7xl mx-auto px-6 py-20">
 
         <div className="grid md:grid-cols-4 gap-12">
@@ -33,10 +35,29 @@ export default function Footer() {
 
             <ul className="space-y-3 text-slate-400">
 
-              <li><a href="#" className="hover:text-blue-400 transition">Home</a></li>
-              <li><a href="#" className="hover:text-blue-400 transition">Programmes</a></li>
-              <li><a href="#" className="hover:text-blue-400 transition">Pricing</a></li>
-              <li><a href="#" className="hover:text-blue-400 transition">About Us</a></li>
+              <li>
+                <a href="#home" className="hover:text-blue-400 transition">
+                  Home
+                </a>
+              </li>
+
+              <li>
+                <a href="#programmes" className="hover:text-blue-400 transition">
+                  Programmes
+                </a>
+              </li>
+
+              <li>
+                <a href="#pricing" className="hover:text-blue-400 transition">
+                  Pricing
+                </a>
+              </li>
+
+              <li>
+                <a href="#about" className="hover:text-blue-400 transition">
+                  About Us
+                </a>
+              </li>
 
             </ul>
 
@@ -51,10 +72,29 @@ export default function Footer() {
 
             <ul className="space-y-3 text-slate-400">
 
-              <li><a href="#" className="hover:text-blue-400 transition">Contact</a></li>
-              <li><a href="#" className="hover:text-blue-400 transition">FAQ</a></li>
-              <li><a href="#" className="hover:text-blue-400 transition">Privacy Policy</a></li>
-              <li><a href="#" className="hover:text-blue-400 transition">Terms & Conditions</a></li>
+              <li>
+                <a href="#contact" className="hover:text-blue-400 transition">
+                  Contact
+                </a>
+              </li>
+
+              <li>
+                <a href="#" className="hover:text-blue-400 transition">
+                  FAQ
+                </a>
+              </li>
+
+              <li>
+                <a href="#" className="hover:text-blue-400 transition">
+                  Privacy Policy
+                </a>
+              </li>
+
+              <li>
+                <a href="#" className="hover:text-blue-400 transition">
+                  Terms & Conditions
+                </a>
+              </li>
 
             </ul>
 

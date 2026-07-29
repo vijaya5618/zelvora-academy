@@ -5,9 +5,15 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
   BookOpen,
-  User,
   LogOut,
+  ChevronDown,
+  User,
 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+
+interface Student {
+  fullName: string;
+}
 
 export default function DashboardLayout({
   children,
@@ -16,6 +22,40 @@ export default function DashboardLayout({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+
+  const [student, setStudent] = useState<Student | null>(null);
+  const [open, setOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const storedStudent = localStorage.getItem("student");
+
+    if (!storedStudent) {
+      router.push("/login");
+      return;
+    }
+
+    setStudent(JSON.parse(storedStudent));
+  }, [router]);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () =>
+      document.removeEventListener(
+        "mousedown",
+        handleClickOutside
+      );
+  }, []);
 
   const menu = [
     {
@@ -28,15 +68,11 @@ export default function DashboardLayout({
       href: "/dashboard/courses",
       icon: BookOpen,
     },
-    {
-      name: "Profile",
-      href: "/dashboard/profile",
-      icon: User,
-    },
   ];
 
   const handleLogout = () => {
-    // Later remove token/session here
+    localStorage.removeItem("student");
+    localStorage.removeItem("token");
     router.push("/login");
   };
 
@@ -120,23 +156,64 @@ export default function DashboardLayout({
 
           </div>
 
-          <div className="flex items-center gap-3">
+          {/* Profile Dropdown */}
 
-            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-600 font-semibold">
-              V
-            </div>
+          <div
+            className="relative"
+            ref={dropdownRef}
+          >
 
-            <div>
+            <button
+              onClick={() => setOpen(!open)}
+              className="flex items-center gap-3 rounded-xl px-3 py-2 hover:bg-slate-800 transition"
+            >
 
-              <p className="font-semibold">
-                Vijay
-              </p>
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-600 font-semibold">
+                {student?.fullName?.charAt(0).toUpperCase() || "S"}
+              </div>
 
-              <p className="text-sm text-slate-400">
-                Student
-              </p>
+              <div className="text-left">
 
-            </div>
+                <p className="font-semibold">
+                  {student?.fullName || "Student"}
+                </p>
+
+                <p className="text-sm text-slate-400">
+                  Student
+                </p>
+
+              </div>
+
+              <ChevronDown size={18} />
+
+            </button>
+
+            {open && (
+
+              <div className="absolute right-0 mt-3 w-52 rounded-xl border border-slate-700 bg-slate-900 shadow-xl">
+
+                <button
+                  onClick={() => {
+                    setOpen(false);
+                    router.push("/dashboard/profile");
+                  }}
+                  className="flex w-full items-center gap-3 px-4 py-3 hover:bg-slate-800"
+                >
+                  <User size={18} />
+                  My Profile
+                </button>
+
+                <button
+                  onClick={handleLogout}
+                  className="flex w-full items-center gap-3 px-4 py-3 text-red-400 hover:bg-red-600 hover:text-white"
+                >
+                  <LogOut size={18} />
+                  Logout
+                </button>
+
+              </div>
+
+            )}
 
           </div>
 

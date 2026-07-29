@@ -1,14 +1,18 @@
+
+"use client";
+
 import Image from "next/image";
+import Link from "next/link";
 import { Menu, ArrowRight } from "lucide-react";
 
 export default function Navbar() {
   const navItems = [
-    "Home",
-    "Programmes",
-    "Pricing",
-    "Internship",
-    "About",
-    "Contact",
+    { name: "Home", href: "#home" },
+    { name: "Programmes", href: "#programmes" },
+    { name: "Pricing", href: "#pricing" },
+    { name: "Internship", href: "#internship" },
+    { name: "About", href: "#about" },
+    { name: "Contact", href: "#contact" },
   ];
 
   return (
@@ -16,8 +20,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
 
         {/* Logo */}
-        <a href="#" className="flex items-center gap-4">
-
+        <Link href="/" className="flex items-center gap-4">
           <Image
             src="/logo.png"
             alt="Zelvora Academy"
@@ -36,35 +39,36 @@ export default function Navbar() {
               Learn • Build • Get Certified
             </p>
           </div>
-
-        </a>
+        </Link>
 
         {/* Navigation */}
         <div className="hidden lg:flex items-center gap-10">
-
           {navItems.map((item) => (
             <a
-              key={item}
-              href="#"
+              key={item.name}
+              href={item.href}
               className="relative text-slate-300 font-medium transition hover:text-white after:absolute after:left-0 after:-bottom-2 after:h-[2px] after:w-0 after:bg-blue-500 after:transition-all after:duration-300 hover:after:w-full"
             >
-              {item}
+              {item.name}
             </a>
           ))}
-
         </div>
 
         {/* Desktop Buttons */}
         <div className="hidden lg:flex items-center gap-4">
 
-          <button className="text-slate-300 hover:text-white transition font-medium">
-            Login
-          </button>
+          <Link href="/login">
+            <button className="text-slate-300 hover:text-white transition font-medium">
+              Login
+            </button>
+          </Link>
 
-          <button className="flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-white font-semibold transition duration-300 hover:bg-blue-700 hover:scale-105 shadow-lg shadow-blue-600/20">
-            Get Started
-            <ArrowRight size={18} />
-          </button>
+          <a href="#register">
+            <button className="flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-white font-semibold transition duration-300 hover:bg-blue-700 hover:scale-105 shadow-lg shadow-blue-600/20">
+              Get Started
+              <ArrowRight size={18} />
+            </button>
+          </a>
 
         </div>
 
