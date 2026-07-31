@@ -28,6 +28,7 @@ app.use(
       const allowedOrigins = [
         "http://localhost:3000",
         "https://zelvora-academy.vercel.app",
+        "https://www.launchpadcredentials.com"
       ];
 
       if (
