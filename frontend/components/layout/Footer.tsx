@@ -109,8 +109,8 @@ export default function Footer() {
 
             <div className="space-y-3 text-slate-400">
 
-              <p>📧 support@zelvoraacademy.com</p>
-              <p>📱 +91 98765 43210</p>
+              <p>📧 zelvora@launchpadcredentials.com</p>
+              <p>📱 +91 79895 01526</p>
               <p>📍 India</p>
 
             </div>

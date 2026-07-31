@@ -115,7 +115,7 @@ export default function Hero() {
 
             <div className="rounded-xl border border-slate-800 bg-slate-900 p-5 text-center">
               <h2 className="text-3xl font-bold text-blue-400">
-                500+
+                5000+
               </h2>
               <p className="mt-1 text-sm text-slate-400">
                 Students
@@ -124,7 +124,7 @@ export default function Hero() {
 
             <div className="rounded-xl border border-slate-800 bg-slate-900 p-5 text-center">
               <h2 className="text-3xl font-bold text-blue-400">
-                50+
+                673+
               </h2>
               <p className="mt-1 text-sm text-slate-400">
                 Projects
