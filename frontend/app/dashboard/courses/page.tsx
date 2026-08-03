@@ -383,15 +383,11 @@ export default function CoursesPage() {
 
           <ClipboardList className="text-blue-500" />
 
-          <h2 className="text-2xl font-semibold">
-            Internship Task
-          </h2>
+          
 
         </div>
 
-        <p className="mt-4 text-slate-300">
-          Internship tasks will be available soon.
-        </p>
+        
 
       </div>
 
